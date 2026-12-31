@@ -4,14 +4,19 @@ import LoginPage from "@/pages/LoginPage";
 import GuestRoute from "./GuestRoute";
 import ProtectedRoute from "./ProtectedRoute";
 import AppLayout from "@/components/layout/AppLayout";
-import RegisterPage from "@/pages/RegisterUser";
 import RegisterUser from "@/pages/RegisterUser";
+import WatchPage from "@/pages/WatchPage";
+
 export const router = createBrowserRouter([
   {
     element: <ProtectedRoute />,
     children: [{
       element: <AppLayout />,
-       children: [{ path: "/", element: <HomePage /> }]
+       children: [
+        { path: "/", element: <HomePage /> },
+        {path:"/watch/:videoId" ,  element: <WatchPage />}
+
+       ]
     }] 
    , 
   },
