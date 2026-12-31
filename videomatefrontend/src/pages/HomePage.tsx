@@ -1,4 +1,4 @@
-import { useSearchParams } from "react-router"; // yeah kyaa kaam kry ga 
+import { useSearchParams } from "react-router"; 
 import { Button } from "@/components/ui/button";
 import { useVideos } from "@/features/videos/hooks";
 import VideoCard from "@/features/videos/VideoCard";
@@ -6,7 +6,7 @@ import { getErrorMessage } from "@/lib/axios";
 
 export default function HomePage() {
   const [params] = useSearchParams(); // 
-  const search = params.get("search") ?? "";  // yeah kyaho rha ha 
+  const search = params.get("search") ?? "";  
 
   const { data,
     isPending,
