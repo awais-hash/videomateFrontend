@@ -6,6 +6,7 @@ import ProtectedRoute from "./ProtectedRoute";
 import AppLayout from "@/components/layout/AppLayout";
 import RegisterUser from "@/pages/RegisterUser";
 import WatchPage from "@/pages/WatchPage";
+import UploadPage from "@/pages/UploadPage";
 
 export const router = createBrowserRouter([
   {
@@ -14,7 +15,8 @@ export const router = createBrowserRouter([
       element: <AppLayout />,
        children: [
         { path: "/", element: <HomePage /> },
-        {path:"/watch/:videoId" ,  element: <WatchPage />}
+        {path:"/watch/:videoId" ,  element: <WatchPage />},
+        { path: "/upload", element: <UploadPage /> },
 
        ]
     }] 

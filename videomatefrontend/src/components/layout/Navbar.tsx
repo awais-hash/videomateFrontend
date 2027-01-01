@@ -15,7 +15,9 @@ export default function Navbar() {
         VideoMate
       </Link>
       <SearchBar />
+
       <div className="flex items-center gap-3">
+        <Link to="/upload" className="text-sm font-medium text-white bg-black px-3 py-1.5 rounded-xl">Upload</Link>
         <img
           src={user?.avatar.url}
           alt={user?.fullName}
@@ -23,7 +25,7 @@ export default function Navbar() {
         />
         
         <span className="hidden text-sm sm:block">{user?.userName}</span>
-        <Button variant="outline" onClick={() => logout()} disabled={isPending}>
+        <Button variant="destructive" onClick={() => logout()} disabled={isPending}>
           {isPending ? "Logging out..." : "Logout"}
         </Button>
       </div>

@@ -44,8 +44,8 @@ const RegisterUser = () => {
         <Field label="Username" error={errors.userName?.message} {...register("userName")} />
         <Field label="Email" type="email" error={errors.email?.message} {...register("email")} />
         <Field label="Password" type="password" error={errors.password?.message} {...register("password")} />
-        <Field label="Avatar" className="block w-full text-xs text-neutral-500 file:mr-3 file:rounded-md file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-neutral-800 cursor-pointer" type="file" accept="image/*" error={errors.avatar?.message} {...register("avatar")} />
-        <Field className="block w-full text-xs text-neutral-500 file:mr-3 file:rounded-md file:border-0 file:bg-neutral-900 file:px-3 file:py-1.5 file:text-xs file:font-medium file:text-white hover:file:bg-neutral-800 cursor-pointer" label="Cover image (optional)" type="file" accept="image/*" error={errors.coverImage?.message} {...register("coverImage")} />
+        <Field label="Avatar" className="block w-full text-xs text-neutral-500 file:mr-3 file:rounded-md file:border-0 file:bg-neutral-900 file:px-1 file:py-1 file:text-xs file:font-medium file:text-white hover:file:bg-neutral-800 cursor-pointer"  type="file" accept="image/*" error={errors.avatar?.message} {...register("avatar")} />
+        <Field className="block w-full text-xs text-neutral-500 file:mr-3 file:rounded-md file:border-0 file:bg-neutral-900 file:px-1 file:py-1 file:text-xs file:font-medium file:text-white hover:file:bg-neutral-800 cursor-pointer"  label="Cover image (optional)" type="file" accept="image/*" error={errors.coverImage?.message} {...register("coverImage")} />
          {error && <p className="text-sm text-red-600">{getErrorMessage(error)}</p>}
          <Button className="w-full" disabled={isPending} type="submit"> 
           {isPending? "Creating": "Create Account"}
