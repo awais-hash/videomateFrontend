@@ -1,6 +1,8 @@
-import { useInfiniteQuery, useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery, useQuery, useQueryClient, useMutation } from "@tanstack/react-query";
 import {getVideos,getVideoById, Page_Size} from "./api";
-
+import { useNavigate } from "react-router";
+import { toast } from "sonner";
+import { publishVideo } from "./api";
 
 export function useVideos (search: string){
 
@@ -23,4 +25,18 @@ export function useVideo(videoId:string){
         staleTime: 5 * 60 * 1000,
         refetchOnWindowFocus: false
     })
+}
+
+export function useUpload() {
+  const queryClient = useQueryClient();
+  const navigate = useNavigate();
+
+  return useMutation({
+    mutationFn: publishVideo,
+    onSuccess: (video) => {
+      queryClient.invalidateQueries({ queryKey: ["videos"] });
+      toast.success("Video published!");
+      navigate(`/watch/${video._id}`);
+    },
+  });
 }
